@@ -2,25 +2,18 @@
 Changelog for package rosidl_buffer
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.3.3 (2026-12-04)
+5.2.3 (2026-12-04)
 ------------------
-* rosidl_buffer: preserve CPU backend across RTLD_LOCAL DSO boundaries (`#1030 <https://github.com/ros2/rosidl//issues/1030>`_)
-* Contributors: Andrew Symington
+* rosidl_buffer: fix buffer CPU check failing across shared libs with libc++ (backport `#1030 <https://github.com/ros2/rosidl//issues/1030>`_) (`#1041 <https://github.com/ros2/rosidl//issues/1041>`_)
+* Contributors: mergify[bot]
 
-5.3.2 (2026-11-03)
+5.2.2 (2026-11-03)
 ------------------
-* Use the SPDX identifier Apache-2.0 in license declarations (`#1003 <https://github.com/ros2/rosidl/issues/1003>`_)
-* Suppress GCC false positives in buffer resize test (`#980 <https://github.com/ros2/rosidl/issues/980>`_)
-* use C++ 20 in default. (`#976 <https://github.com/ros2/rosidl/issues/976>`_)
-* Contributors: CY Chen, Michael Carroll, Tomoya Fujita
+* Remove tests in rosidl_buffer for unconventional cases (`#969 <https://github.com/ros2/rosidl/issues/969>`_) (`#1020 <https://github.com/ros2/rosidl/issues/1020>`_)
+* Avoid warnings from use of default constructed iterators (`#966 <https://github.com/ros2/rosidl/issues/966>`_) (`#967 <https://github.com/ros2/rosidl/issues/967>`_)
+* Contributors: mergify[bot]
 
-5.3.1 (2026-06-05)
-------------------
-* Remove tests in rosidl_buffer for unconventional cases (`#969 <https://github.com/ros2/rosidl/issues/969>`_)
-* Avoid warnings from use of default constructed iterators (`#966 <https://github.com/ros2/rosidl/issues/966>`_)
-* Contributors: CY Chen, Miguel Company
-
-5.3.0 (2026-05-06)
+5.2.1 (2026-06-05)
 ------------------
 
 5.2.0 (2026-04-24)
