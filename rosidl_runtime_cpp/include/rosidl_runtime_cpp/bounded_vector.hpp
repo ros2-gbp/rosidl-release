@@ -21,6 +21,16 @@
 #include <utility>
 #include <vector>
 
+// GCC 13 has false positive warnings around stringop-overflow and array-bounds.
+// The layout of a BoundedVector<bool> triggers these warnings.  Suppress them
+// until this is fixed in upstream gcc.  See
+// https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114758 for more details.
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wstringop-overflow"
+#pragma GCC diagnostic ignored "-Warray-bounds"
+#endif
+
 namespace rosidl_runtime_cpp
 {
 
@@ -408,9 +418,8 @@ public:
    * For a non-empty %BoundedVector, data() == &front().
    */
   template<
-    typename T,
+    typename T = Tp,
     typename std::enable_if<
-      !std::is_same<T, Tp>::value &&
       !std::is_same<T, bool>::value
     >::type * = nullptr
   >
@@ -421,9 +430,8 @@ public:
   }
 
   template<
-    typename T,
+    typename T = Tp,
     typename std::enable_if<
-      !std::is_same<T, Tp>::value &&
       !std::is_same<T, bool>::value
     >::type * = nullptr
   >
@@ -474,7 +482,7 @@ public:
    * \param args Arguments to be forwarded to the constructor of Tp
    */
   template<typename ... Args>
-  auto
+  typename Base::reference
   emplace_back(Args && ... args)
   {
     if (size() >= UpperBound) {
@@ -714,6 +722,7 @@ private:
    * \param y A %BoundedVector of the same type as @a x
    * \return True if the size and elements of the vectors are equal
   */
+  [[nodiscard]]
   friend bool
   operator==(
     const BoundedVector & x,
@@ -734,6 +743,7 @@ private:
    * \param y A %BoundedVector of the same type as @a x
    * @return True if @a x is lexicographically less than @a y
   */
+  [[nodiscard]]
   friend bool
   operator<(
     const BoundedVector & x,
@@ -743,6 +753,7 @@ private:
   }
 
   /// Based on operator==
+  [[nodiscard]]
   friend bool
   operator!=(
     const BoundedVector & x,
@@ -752,6 +763,7 @@ private:
   }
 
   /// Based on operator<
+  [[nodiscard]]
   friend bool
   operator>(
     const BoundedVector & x,
@@ -761,6 +773,7 @@ private:
   }
 
   /// Based on operator<
+  [[nodiscard]]
   friend bool
   operator<=(
     const BoundedVector & x,
@@ -770,6 +783,7 @@ private:
   }
 
   /// Based on operator<
+  [[nodiscard]]
   friend bool
   operator>=(
     const BoundedVector & x,
@@ -788,5 +802,9 @@ swap(BoundedVector<Tp, UpperBound, Alloc> & x, BoundedVector<Tp, UpperBound, All
 }
 
 }  // namespace rosidl_runtime_cpp
+
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
 
 #endif  // ROSIDL_RUNTIME_CPP__BOUNDED_VECTOR_HPP_

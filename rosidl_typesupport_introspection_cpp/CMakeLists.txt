@@ -1,27 +1,17 @@
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.20)
 
 project(rosidl_typesupport_introspection_cpp)
-
-# Default to C++17
-if(NOT CMAKE_CXX_STANDARD)
-  set(CMAKE_CXX_STANDARD 17)
-endif()
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
 find_package(ament_cmake_python REQUIRED)
-find_package(ament_cmake_ros REQUIRED)
+find_package(ament_cmake_ros_core REQUIRED)
 find_package(rosidl_runtime_cpp REQUIRED)
 find_package(rosidl_typesupport_introspection_c REQUIRED)
 
-ament_export_dependencies(rosidl_cmake)
-ament_export_dependencies(rosidl_runtime_c)
-ament_export_dependencies(rosidl_runtime_cpp)
-ament_export_dependencies(rosidl_typesupport_interface)
-ament_export_dependencies(rosidl_typesupport_introspection_c)
-
+ament_export_dependencies(rosidl_runtime_cpp rosidl_typesupport_introspection_c)
 
 ament_python_install_package(${PROJECT_NAME})
 
@@ -33,13 +23,14 @@ endif()
 target_include_directories(${PROJECT_NAME} PUBLIC
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
   "$<INSTALL_INTERFACE:include/${PROJECT_NAME}>")
-ament_target_dependencies(${PROJECT_NAME}
-  rosidl_runtime_cpp
-  rosidl_typesupport_introspection_c)
-
-# Export old-style CMake variables
-ament_export_include_directories("include/${PROJECT_NAME}")
-ament_export_libraries(${PROJECT_NAME})
+target_link_libraries(${PROJECT_NAME}
+  PUBLIC
+    rosidl_runtime_cpp::rosidl_runtime_cpp
+    rosidl_typesupport_introspection_c::rosidl_typesupport_introspection_c
+  # Use the ROS default C++ standard (C++20)
+  PRIVATE
+    ament_cmake_ros_core::ament_ros_cxx_standard
+)
 
 # Export modern CMake targets
 ament_export_targets(${PROJECT_NAME})

@@ -13,26 +13,30 @@
 # limitations under the License.
 
 import pathlib
+import time
 
 import pytest
-
 from rosidl_parser.definition import Action
 from rosidl_parser.definition import Array
 from rosidl_parser.definition import BasicType
 from rosidl_parser.definition import BoundedSequence
 from rosidl_parser.definition import BoundedString
 from rosidl_parser.definition import BoundedWString
+from rosidl_parser.definition import IdlFile
 from rosidl_parser.definition import IdlLocator
 from rosidl_parser.definition import Include
 from rosidl_parser.definition import Message
 from rosidl_parser.definition import NamespacedType
 from rosidl_parser.definition import Service
+from rosidl_parser.definition import SERVICE_EVENT_MESSAGE_SUFFIX
 from rosidl_parser.definition import UnboundedSequence
 from rosidl_parser.definition import UnboundedString
 from rosidl_parser.definition import UnboundedWString
+from rosidl_parser.parser import clear_ast_cache
 from rosidl_parser.parser import get_ast_from_idl_string
 from rosidl_parser.parser import get_string_literals_value
 from rosidl_parser.parser import parse_idl_file
+from rosidl_parser.parser import parse_idl_string
 
 MESSAGE_IDL_LOCATOR = IdlLocator(
     pathlib.Path(__file__).parent, pathlib.Path('msg') / 'MyMessage.idl')
@@ -43,11 +47,11 @@ ACTION_IDL_LOCATOR = IdlLocator(
 
 
 @pytest.fixture(scope='module')
-def message_idl_file():
+def message_idl_file() -> IdlFile:
     return parse_idl_file(MESSAGE_IDL_LOCATOR)
 
 
-def test_whitespace_at_start_of_string():
+def test_whitespace_at_start_of_string() -> None:
     # Repeat to check ros2/rosidl#676
     for _ in range(10):
         ast = get_ast_from_idl_string('const string foo = " e";')
@@ -55,7 +59,7 @@ def test_whitespace_at_start_of_string():
         assert ' e' == get_string_literals_value(token)
 
 
-def test_whitespace_at_start_of_wide_string():
+def test_whitespace_at_start_of_wide_string() -> None:
     # Repeat to check ros2/rosidl#676
     for _ in range(10):
         ast = get_ast_from_idl_string('const wstring foo = L" e";')
@@ -63,7 +67,7 @@ def test_whitespace_at_start_of_wide_string():
         assert ' e' == get_string_literals_value(token, allow_unicode=True)
 
 
-def test_whitespace_at_end_of_string():
+def test_whitespace_at_end_of_string() -> None:
     # Repeat to check ros2/rosidl#676
     for _ in range(10):
         ast = get_ast_from_idl_string('const string foo = "e ";')
@@ -71,7 +75,7 @@ def test_whitespace_at_end_of_string():
         assert 'e ' == get_string_literals_value(token)
 
 
-def test_whitespace_at_end_of_wide_string():
+def test_whitespace_at_end_of_wide_string() -> None:
     # Repeat to check ros2/rosidl#676
     for _ in range(10):
         ast = get_ast_from_idl_string('const wstring foo = L"e ";')
@@ -79,19 +83,19 @@ def test_whitespace_at_end_of_wide_string():
         assert 'e ' == get_string_literals_value(token, allow_unicode=True)
 
 
-def test_message_parser(message_idl_file):
+def test_message_parser(message_idl_file: IdlFile) -> None:
     messages = message_idl_file.content.get_elements_of_type(Message)
     assert len(messages) == 1
 
 
-def test_message_parser_includes(message_idl_file):
+def test_message_parser_includes(message_idl_file: IdlFile) -> None:
     includes = message_idl_file.content.get_elements_of_type(Include)
     assert len(includes) == 2
     assert includes[0].locator == 'OtherMessage.idl'
     assert includes[1].locator == 'pkgname/msg/OtherMessage.idl'
 
 
-def test_message_parser_structure(message_idl_file):
+def test_message_parser_structure(message_idl_file: IdlFile) -> None:
     messages = message_idl_file.content.get_elements_of_type(Message)
     assert len(messages) == 1
 
@@ -133,7 +137,7 @@ def test_message_parser_structure(message_idl_file):
     structure = messages[0].structure
     assert structure.namespaced_type.namespaces == ['rosidl_parser', 'msg']
     assert structure.namespaced_type.name == 'MyMessage'
-    assert len(structure.members) == 45
+    assert len(structure.members) == 46
 
     assert isinstance(structure.members[0].type, BasicType)
     assert structure.members[0].type.typename == 'int16'
@@ -185,41 +189,45 @@ def test_message_parser_structure(message_idl_file):
     assert structure.members[31].name == 'array_short_values'
 
 
-def test_message_parser_annotations(message_idl_file):
+def test_message_parser_annotations(message_idl_file: IdlFile) -> None:
     messages = message_idl_file.content.get_elements_of_type(Message)
     assert len(messages) == 1
     structure = messages[0].structure
 
     assert len(structure.annotations) == 2
     assert structure.annotations[0].name == 'verbatim'
-    assert len(structure.annotations[0].value) == 2
-    assert 'language' in structure.annotations[0].value
-    assert structure.annotations[0].value['language'] == 'comment'
-    assert 'text' in structure.annotations[0].value
-    assert structure.annotations[0].value['text'] == \
-        'Documentation of MyMessage.Adjacent string literal.'
+    assert len(structure.annotations[0].value) == 2  # type: ignore[arg-type]
+    assert 'language' in structure.annotations[0].value  # type: ignore[operator]
+    assert structure.annotations[0].value['language'] == 'comment'  # type: ignore[index]
+    assert 'text' in structure.annotations[0].value  # type: ignore[operator]
+    text = structure.annotations[0].value['text']  # type: ignore[index]
+    assert text == 'Documentation of MyMessage.Adjacent string literal.'
 
     assert structure.annotations[1].name == 'transfer_mode'
     assert structure.annotations[1].value == 'SHMEM_REF'
 
     assert len(structure.members[2].annotations) == 1
+    assert structure.has_any_member_with_annotation('autoid') is False
 
     assert structure.members[2].annotations[0].name == 'default'
-    assert len(structure.members[2].annotations[0].value) == 1
-    assert 'value' in structure.members[2].annotations[0].value
-    assert structure.members[2].annotations[0].value['value'] == 123
+    assert len(structure.members[2].annotations[0].value) == 1  # type: ignore[arg-type]
+    assert 'value' in structure.members[2].annotations[0].value    # type: ignore[operator]
+    assert structure.members[2].annotations[0].value['value'] == 123  # type: ignore[index]
+    assert structure.has_any_member_with_annotation('default')
 
     assert len(structure.members[3].annotations) == 2
 
     assert structure.members[3].annotations[0].name == 'key'
     assert structure.members[3].annotations[0].value is None
+    assert structure.has_any_member_with_annotation('key')
 
     assert structure.members[3].annotations[1].name == 'range'
-    assert len(structure.members[3].annotations[1].value) == 2
-    assert 'min' in structure.members[3].annotations[1].value
-    assert structure.members[3].annotations[1].value['min'] == -10
-    assert 'max' in structure.members[3].annotations[1].value
-    assert structure.members[3].annotations[1].value['max'] == 10
+    assert len(structure.members[3].annotations[1].value) == 2  # type: ignore[arg-type]
+    assert 'min' in structure.members[3].annotations[1].value  # type: ignore[operator]
+    assert structure.members[3].annotations[1].value['min'] == -10    # type: ignore[index]
+    assert 'max' in structure.members[3].annotations[1].value  # type: ignore[operator]
+    assert structure.members[3].annotations[1].value['max'] == 10    # type: ignore[index]
+    assert structure.has_any_member_with_annotation('range')
 
     assert isinstance(structure.members[32].type, BasicType)
     assert structure.members[32].type.typename == 'float'
@@ -299,13 +307,19 @@ def test_message_parser_annotations(message_idl_file):
     assert len(structure.members[44].annotations) == 1
     assert structure.members[44].annotations[0].name == 'default'
 
+    assert isinstance(structure.members[45].type, BasicType)
+    assert structure.members[45].type.typename == 'int32'
+    assert structure.members[45].name == 'optional_int'
+    assert len(structure.members[45].annotations) == 1
+    assert structure.members[45].annotations[0].name == 'optional'
+
 
 @pytest.fixture(scope='module')
-def service_idl_file():
+def service_idl_file() -> IdlFile:
     return parse_idl_file(SERVICE_IDL_LOCATOR)
 
 
-def test_service_parser(service_idl_file):
+def test_service_parser(service_idl_file: IdlFile) -> None:
     services = service_idl_file.content.get_elements_of_type(Service)
     assert len(services) == 1
 
@@ -315,6 +329,13 @@ def test_service_parser(service_idl_file):
     assert srv.namespaced_type.name == 'MyService'
     assert len(srv.request_message.structure.members) == 2
     assert len(srv.response_message.structure.members) == 1
+    assert (srv.event_message.structure.namespaced_type.name ==
+           'MyService' + SERVICE_EVENT_MESSAGE_SUFFIX)
+
+    event_message_members = [i.name for i in srv.event_message.structure.members]
+    assert 'request' in event_message_members
+    assert 'response' in event_message_members
+    assert 'info' in event_message_members
 
     constants = srv.request_message.constants
     assert len(constants) == 1
@@ -334,11 +355,11 @@ def test_service_parser(service_idl_file):
 
 
 @pytest.fixture(scope='module')
-def action_idl_file():
+def action_idl_file() -> IdlFile:
     return parse_idl_file(ACTION_IDL_LOCATOR)
 
 
-def test_action_parser(action_idl_file):
+def test_action_parser(action_idl_file: IdlFile) -> None:
     actions = action_idl_file.content.get_elements_of_type(Action)
     assert len(actions) == 1
 
@@ -471,3 +492,118 @@ def test_action_parser(action_idl_file):
         action.feedback.structure.namespaced_type.namespaces
     assert structure.members[1].type.name == \
         action.feedback.structure.namespaced_type.name
+
+
+def test_parse_idl_file_memoization(tmp_path: pathlib.Path) -> None:
+    clear_ast_cache()
+    # Create temporary IDL file
+    test_idl = tmp_path / 'TestMsg.idl'
+    test_idl.write_text("""
+module test_pkg {
+  module msg {
+    struct TestMsg {
+      int32 data;
+    };
+  };
+};
+""", encoding='utf-8')
+    locator = IdlLocator(tmp_path, pathlib.Path('TestMsg.idl'))
+
+    # First parse
+    ast1 = parse_idl_file(locator)
+    # Second parse - should return cached instance
+    ast2 = parse_idl_file(locator)
+    assert ast1 is ast2
+
+    # Clear cache - should return new instance
+    clear_ast_cache()
+    ast3 = parse_idl_file(locator)
+    assert ast3 is not ast1
+    elem3 = ast3.content.elements[0]
+    assert isinstance(elem3, Message)
+    assert elem3.structure.namespaced_type.name == 'TestMsg'
+
+    # Modify file mtime/content - should invalidate cache
+    time.sleep(0.01)
+    test_idl.write_text("""
+module test_pkg {
+  module msg {
+    struct TestMsg {
+      int64 modified_data;
+    };
+  };
+};
+""", encoding='utf-8')
+    ast4 = parse_idl_file(locator)
+    assert ast4 is not ast3
+    elem4 = ast4.content.elements[0]
+    assert isinstance(elem4, Message)
+    struct = elem4.structure
+    assert struct.members[0].name == 'modified_data'
+
+
+def test_parse_idl_string_memoization() -> None:
+    clear_ast_cache()
+    idl_str = 'module test { module msg { struct Foo { int32 x; }; }; };'
+    ast1 = parse_idl_string(idl_str)
+    ast2 = parse_idl_string(idl_str)
+    assert ast1 is ast2
+
+    clear_ast_cache()
+    ast3 = parse_idl_string(idl_str)
+    assert ast3 is not ast1
+
+
+def test_grammar_cache_available() -> None:
+    import rosidl_parser.parser as p
+
+    cache_file = p._find_grammar_cache_file()
+    assert cache_file is not None and cache_file.is_file()
+
+
+def test_grammar_cache_dynamic_parity() -> None:
+    from lark import Lark
+    import rosidl_parser.parser as p
+
+    cache_file = p._find_grammar_cache_file()
+    assert cache_file is not None and cache_file.is_file()
+
+    grammar_path = pathlib.Path(__file__).parent.parent / 'rosidl_parser' / 'grammar.lark'
+    dynamic_parser = Lark(
+        grammar_path.read_text(encoding='utf-8'),
+        parser='lalr',
+        start=['specification'],
+        lexer='contextual',
+        maybe_placeholders=False,
+    )
+    with open(cache_file, 'rb') as h_bin:
+        cached_parser = Lark.load(h_bin)
+
+    sample_idls = [
+        'module test { module msg { struct Foo { int32 x; }; }; };',
+        'const string FOO = "bar";',
+        'const wstring FOO = L"bar";',
+        'module m { struct S { sequence<string<3>> nested; }; };',
+        'module m { struct S { @default(value=42) int32 x; }; };',
+    ]
+
+    for idl in sample_idls:
+        t_dynamic = dynamic_parser.parse(idl)
+        t_cached = cached_parser.parse(idl)
+        assert t_dynamic.pretty() == t_cached.pretty(), f'AST mismatch on: {idl}'
+
+
+def test_dynamic_lark_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+    import rosidl_parser.parser as p
+    # Simulate pre-compiled grammar cache being unavailable
+    monkeypatch.setattr(p, '_find_grammar_cache_file', lambda: None)
+    monkeypatch.setattr(p, '_parser', None)
+
+    idl_str = 'module test { module msg { struct Foo { int32 x; }; }; };'
+    tree = p.get_ast_from_idl_string(idl_str)
+    assert tree.data == 'specification'
+    content = p.extract_content_from_ast(tree)
+    assert len(content.elements) == 1
+    elem = content.elements[0]
+    assert isinstance(elem, Message)
+    assert elem.structure.namespaced_type.name == 'Foo'

@@ -3,7 +3,7 @@ from setuptools import setup
 
 setup(
     name='rosidl_cli',
-    version='3.1.10',
+    version='5.3.3',
     packages=find_packages(exclude=['test']),
     extras_require={
         'completion': ['argcomplete'],
@@ -24,11 +24,12 @@ setup(
             'completion/rosidl-argcomplete.zsh'
         ]),
     ],
+    package_data={'': ['py.typed']},
     zip_safe=False,
     author='Michel Hidalgo',
     author_email='michel@ekumenlabs.com',
-    maintainer='Michel Hidalgo, Shane Loretz',
-    maintainer_email='michel@ekumenlabs.com, sloretz@openrobotics.org',
+    maintainer='Aditya Pande, Brandon Ong, Dharini Dutia, Shane Loretz',
+    maintainer_email='aditya.pande@openrobotics.org, brandon@openrobotics.org, dharini@openrobotics.org, sloretz@openrobotics.org',  # noqa: E501
     url='https://github.com/ros2/rosidl/tree/master/rosidl_cli',
     download_url='https://github.com/ros2/rosidl/releases',
     keywords=[],
@@ -40,7 +41,7 @@ setup(
     description='Command line tools for ROS interface generation.',
     long_description="""\
 The tooling provides a single command line script for ROS interface source code generation.""",
-    license='Apache License, Version 2.0',
+    license='Apache-2.0',
     entry_points={
         'console_scripts': [
             'rosidl = rosidl_cli.cli:main',

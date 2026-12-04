@@ -15,6 +15,7 @@
 import json
 import os
 import pathlib
+from typing import Iterable
 
 import pytest
 
@@ -22,7 +23,7 @@ from rosidl_cli.command.helpers import interface_path_as_tuple
 from rosidl_cli.command.helpers import legacy_generator_arguments_file
 
 
-def test_interface_path_as_tuple():
+def test_interface_path_as_tuple() -> None:
     prefix, path = interface_path_as_tuple('/tmp:msg/Empty.idl')
     assert pathlib.Path('msg/Empty.idl') == path
     assert pathlib.Path(os.path.abspath('/tmp')) == prefix
@@ -37,7 +38,7 @@ def test_interface_path_as_tuple():
 
 
 @pytest.fixture
-def current_path(request):
+def current_path(request: pytest.FixtureRequest) -> Iterable[pathlib.Path]:
     path = pathlib.Path(request.module.__file__)
     path = path.resolve()
     path = path.parent
@@ -49,7 +50,7 @@ def current_path(request):
         os.chdir(str(cwd))
 
 
-def test_legacy_generator_arguments_file(current_path):
+def test_legacy_generator_arguments_file(current_path: pathlib.Path) -> None:
     with legacy_generator_arguments_file(
         package_name='foo',
         interface_files=['msg/Foo.idl'],
@@ -68,3 +69,11 @@ def test_legacy_generator_arguments_file(current_path):
             'bar:' + str(current_path / path_to_dep)
         ]
     assert not pathlib.Path(path).exists()
+
+
+def test_type_description_tuples_use_posix_idl_keys() -> None:
+    from rosidl_cli.command.helpers import build_type_description_tuples
+
+    result = build_type_description_tuples(
+        ['msg/Foo.idl'], ['descriptions/Foo.json'])
+    assert result == ['msg/Foo.idl:descriptions/Foo.json']
