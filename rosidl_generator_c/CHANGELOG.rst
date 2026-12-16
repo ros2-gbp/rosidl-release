@@ -2,68 +2,98 @@
 Changelog for package rosidl_generator_c
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-4.6.11 (2026-12-04)
--------------------
-
-4.6.10 (2026-11-03)
--------------------
-
-4.6.9 (2026-06-12)
+5.4.0 (2026-12-16)
 ------------------
-* Merge pull request `#972 <https://github.com/ros2/rosidl/issues/972>`_ from ros2/guard_sequence_overflow_jazzy
-  Add integer overflow guards to rosidl sequence init and copy functions
+
+5.3.3 (2026-12-04)
+------------------
+* Make type descriptions depend on the type descriptions they read (`#1018 <https://github.com/ros2/rosidl//issues/1018>`_)
+* Contributors: Bas Zalmstra
+
+5.3.2 (2026-11-03)
+------------------
+* Remove custom ament_cppcheck usage. (`#1022 <https://github.com/ros2/rosidl/issues/1022>`_)
+* rosidl: add precompiled headers (PCH) for generated C/C++ interface targets (`#988 <https://github.com/ros2/rosidl/issues/988>`_)
+* Handle comment delimiters in generated C headers (`#995 <https://github.com/ros2/rosidl/issues/995>`_)
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1003 <https://github.com/ros2/rosidl/issues/1003>`_)
+* Skip redundant find_package(Python3) in generator extensions (`#984 <https://github.com/ros2/rosidl/issues/984>`_)
+* Contributors: Chris Lalancette, Michael Carroll, Miko Parkkinen, William Woodall
+
+5.3.1 (2026-06-05)
+------------------
 * Add integer overflow guards to rosidl sequence init and copy functions
-  Check that target size multiplied by item size does not overflow SIZE_MAX.
-  This prevents undersized heap allocations when sequence length inputs are malicious or overflow.
-* Contributors: Michael Carroll, Skyler Medeiros
+* Contributors: Michael Carroll
 
-4.6.8 (2026-06-02)
+5.3.0 (2026-05-06)
 ------------------
 
-4.6.7 (2025-12-09)
+5.2.0 (2026-04-24)
 ------------------
 
-4.6.6 (2025-08-05)
-------------------
-* rosidl_cli: Add type description support (backport `#857 <https://github.com/ros2/rosidl/issues/857>`_) (`#867 <https://github.com/ros2/rosidl/issues/867>`_)
-  * rosidl_cli: Add type description support (`#857 <https://github.com/ros2/rosidl/issues/857>`_)
-  * Add type description support to rosidl_cli
-  * Fix typing annotation
-  * Please flake8, mypy
-  * Please flake8 take 2
-  ---------
-  Co-authored-by: Michel Hidalgo <michel@ekumenlabs.com>
-  Co-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>
-  Co-authored-by: Christophe Bedard <bedard.christophe@gmail.com>
-  (cherry picked from commit c9a3084d8570ee7d1f3a35b81d7cf9259aee6dbc)
-  # Conflicts:
-  #	rosidl_cli/rosidl_cli/cli.py
-  #	rosidl_cli/rosidl_cli/command/generate/api.py
-  #	rosidl_cli/rosidl_cli/command/generate/extensions.py
-  #	rosidl_cli/rosidl_cli/command/helpers.py
-  * Solve conflicts (`#868 <https://github.com/ros2/rosidl/issues/868>`_)
-  * Please flake8 (`#870 <https://github.com/ros2/rosidl/issues/870>`_)
-  ---------
-  Co-authored-by: Francisco Rossi <50388097+frneer@users.noreply.github.com>
-  Co-authored-by: Michel Hidalgo <michel@ekumenlabs.com>
-* Contributors: mergify[bot]
-
-4.6.5 (2024-12-18)
+5.1.5 (2026-04-24)
 ------------------
 
-4.6.4 (2024-09-06)
+5.1.4 (2026-04-09)
 ------------------
 
-4.6.3 (2024-06-27)
+5.1.3 (2026-03-24)
 ------------------
 
-4.6.2 (2024-05-13)
+5.1.2 (2025-12-09)
 ------------------
 
-4.6.1 (2024-04-24)
+5.1.1 (2025-11-11)
 ------------------
-* Fixed warnings - strict-prototypes (`#800 <https://github.com/ros2/rosidl/issues/800>`_) (`#802 <https://github.com/ros2/rosidl/issues/802>`_)
-* Contributors: mergify[bot]
+
+5.1.0 (2025-10-05)
+------------------
+* Export typing Information (`#903 <https://github.com/ros2/rosidl/issues/903>`_)
+* Contributors: Michael Carlstrom
+
+5.0.1 (2025-07-29)
+------------------
+* Uniform cmake minVersion (`#849 <https://github.com/ros2/rosidl/issues/849>`_)
+* Contributors: mosfet80
+
+5.0.0 (2025-07-01)
+------------------
+* rosidl_cli: Add type description support (`#857 <https://github.com/ros2/rosidl/issues/857>`_)
+* Contributors: Francisco Rossi
+
+4.10.0 (2025-04-24)
+-------------------
+
+4.9.4 (2025-04-18)
+------------------
+* Switch to ament_cmake_ros_core package (`#856 <https://github.com/ros2/rosidl/issues/856>`_)
+* Contributors: Michael Carroll
+
+4.9.3 (2024-12-20)
+------------------
+* Deterministic iteration order for reproducible codegen (`#846 <https://github.com/ros2/rosidl/issues/846>`_)
+* Contributors: Harry Sarson
+
+4.9.2 (2024-11-25)
+------------------
+
+4.9.1 (2024-11-20)
+------------------
+
+4.9.0 (2024-10-03)
+------------------
+* Add types `rosidl_pycommon` (`#824 <https://github.com/ros2/rosidl/issues/824>`_)
+* Contributors: Michael Carlstrom
+
+4.8.1 (2024-06-25)
+------------------
+
+4.8.0 (2024-06-17)
+------------------
+
+4.7.0 (2024-04-26)
+------------------
+* Fixed warnings - strict-prototypes (`#800 <https://github.com/ros2/rosidl/issues/800>`_)
+* Contributors: Alejandro Hernández Cordero
 
 4.6.0 (2024-04-16)
 ------------------

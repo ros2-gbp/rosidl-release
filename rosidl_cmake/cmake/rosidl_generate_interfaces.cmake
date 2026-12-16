@@ -234,10 +234,10 @@ macro(rosidl_generate_interfaces target)
       list(GET _idl_list 1 _idl_relpath)
       file(TO_CMAKE_PATH "${_idl_relpath}" _idl_relpath)
       list(APPEND _idl_files_lines "${_idl_relpath}")
-      endforeach()
+    endforeach()
     foreach(_idl_file ${_non_idl_files})
-      get_filename_component(_interface_ns "${_idl_file}" DIRECTORY)
-      get_filename_component(_interface_ns "${_interface_ns}" NAME)
+      get_filename_component(_extension "${_idl_file}" LAST_EXT)
+      string(REGEX REPLACE "^\\." "" _interface_ns "${_extension}")
       get_filename_component(_interface_name "${_idl_file}" NAME)
       list(APPEND _idl_files_lines "${_interface_ns}/${_interface_name}")
     endforeach()
@@ -279,21 +279,6 @@ macro(rosidl_generate_interfaces target)
 
   ament_execute_extensions("rosidl_generate_idl_interfaces")
 
-  # check for extensions registered with the previous extension point
-  set(obsolete_extension_point "rosidl_generate_interfaces")
-  if(AMENT_EXTENSIONS_${obsolete_extension_point})
-    foreach(_extension ${AMENT_EXTENSIONS_${obsolete_extension_point}})
-      string(REPLACE ":" ";" _extension_list "${_extension}")
-      list(GET _extension_list 0 _pkg_name)
-      message(WARNING "Package '${_pkg_name}' registered an extension for the "
-        "obsolete extension point '${obsolete_extension_point}'. "
-        "It is being skipped and needs to be updated to the new extension "
-        "point 'rosidl_generate_idl_interfaces'."
-        "Please refer to the migration steps on the Dashing release page for "
-        "more details.")
-    endforeach()
-  endif()
-
   if(NOT _ARG_SKIP_INSTALL)
     foreach(_idl_tuple ${_idl_tuples})
       string(REGEX REPLACE ":([^:]*)$" ";\\1" _idl_list "${_idl_tuple}")
@@ -307,16 +292,16 @@ macro(rosidl_generate_interfaces target)
       file(TO_CMAKE_PATH "${_idl_relpath}" _idl_relpath)
       list(APPEND _rosidl_cmake_IDL_FILES "${_idl_relpath}")
     endforeach()
-    # install interface files to subfolders based on their extension
+    # install interface files to same folder as idl based on their extension
     foreach(_idl_file ${_non_idl_files})
-      get_filename_component(_parent_folder "${_idl_file}" DIRECTORY)
-      get_filename_component(_parent_folder "${_parent_folder}" NAME)
+      get_filename_component(_extension "${_idl_file}" LAST_EXT)
+      string(REGEX REPLACE "^\\." "" _target_folder "${_extension}")
       install(
         FILES ${_idl_file}
-        DESTINATION "share/${PROJECT_NAME}/${_parent_folder}"
+        DESTINATION "share/${PROJECT_NAME}/${_target_folder}"
       )
       get_filename_component(_name "${_idl_file}" NAME)
-      list(APPEND _rosidl_cmake_INTERFACE_FILES "${_parent_folder}/${_name}")
+      list(APPEND _rosidl_cmake_INTERFACE_FILES "${_target_folder}/${_name}")
     endforeach()
   endif()
 endmacro()

@@ -78,6 +78,18 @@ TEST(string_functions, resize_assignn) {
   EXPECT_TRUE(rosidl_runtime_c__String__init(&s));
   EXPECT_TRUE(rosidl_runtime_c__String__init(&t));
 
+  EXPECT_FALSE(rosidl_runtime_c__String__resize(nullptr, s_size));
+
+  // If you're here because this test crashed your computer, it might be because it just tried
+  // to allocate SIZE_MAX * 2 bytes, which means someone removed an important check.
+  EXPECT_FALSE(rosidl_runtime_c__String__resize(nullptr, SIZE_MAX * 2));
+
+  EXPECT_TRUE(rosidl_runtime_c__String__resize(&s, s_size));
+  EXPECT_EQ(s.size, s_size);
+  EXPECT_EQ(s.capacity, s_size + 1u);
+  EXPECT_NE(s.data, nullptr);
+  EXPECT_EQ(s.data[s_size], 0);
+
   EXPECT_FALSE(rosidl_runtime_c__String__assign(nullptr, nullptr));
   EXPECT_FALSE(rosidl_runtime_c__String__assignn(nullptr, nullptr, 0));
   EXPECT_FALSE(rosidl_runtime_c__String__assignn(&s, nullptr, 0));
@@ -128,6 +140,10 @@ TEST(string_functions, equality_comparison) {
   EXPECT_FALSE(rosidl_runtime_c__String__are_equal(&empty_string, nullptr));
   EXPECT_FALSE(rosidl_runtime_c__String__are_equal(nullptr, &empty_string));
   EXPECT_TRUE(rosidl_runtime_c__String__are_equal(&empty_string, &empty_string));
+
+  // Zero-initialized strings have no data
+  const rosidl_runtime_c__String zero_string = {nullptr, 0, 0};
+  EXPECT_TRUE(rosidl_runtime_c__String__are_equal(&zero_string, &zero_string));
 
   EXPECT_FALSE(rosidl_runtime_c__String__are_equal(&empty_string, &foo_string));
   EXPECT_FALSE(rosidl_runtime_c__String__are_equal(&foo_string, &empty_string));

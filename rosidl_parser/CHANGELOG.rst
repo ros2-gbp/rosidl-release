@@ -2,37 +2,87 @@
 Changelog for package rosidl_parser
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-4.6.11 (2026-12-04)
+5.4.0 (2026-12-16)
+------------------
+
+5.3.3 (2026-12-04)
+------------------
+
+5.3.2 (2026-11-03)
+------------------
+* rosidl_parser: pre-compile Lark grammar cache at build time using save/load (`#986 <https://github.com/ros2/rosidl/issues/986>`_)
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1003 <https://github.com/ros2/rosidl/issues/1003>`_)
+* rosidl_parser: add in-process memoization for parse_idl_file and parse_idl_string (`#985 <https://github.com/ros2/rosidl/issues/985>`_)
+* Contributors: Michael Carroll, William Woodall
+
+5.3.1 (2026-06-05)
+------------------
+
+5.3.0 (2026-05-06)
+------------------
+
+5.2.0 (2026-04-24)
+------------------
+
+5.1.5 (2026-04-24)
+------------------
+
+5.1.4 (2026-04-09)
+------------------
+
+5.1.3 (2026-03-24)
+------------------
+* Fix future regressions on flake8 (`#936 <https://github.com/ros2/rosidl//issues/936>`_)
+* Contributors: Michael Carlstrom
+
+5.1.2 (2025-12-09)
+------------------
+
+5.1.1 (2025-11-11)
+------------------
+
+5.1.0 (2025-10-05)
+------------------
+* Add Optional Parsing (`#883 <https://github.com/ros2/rosidl/issues/883>`_)
+* Contributors: Michael Carlstrom
+
+5.0.1 (2025-07-29)
+------------------
+
+5.0.0 (2025-07-01)
+------------------
+* fix cmake <3.10 deprecation (`#875 <https://github.com/ros2/rosidl/issues/875>`_)
+* Contributors: mosfet80
+
+4.10.0 (2025-04-24)
 -------------------
 
-4.6.10 (2026-11-03)
--------------------
-
-4.6.9 (2026-06-12)
+4.9.4 (2025-04-18)
 ------------------
 
-4.6.8 (2026-06-02)
+4.9.3 (2024-12-20)
 ------------------
 
-4.6.7 (2025-12-09)
+4.9.2 (2024-11-25)
+------------------
+* Finish adding types to `rosidl_parser` (`#832 <https://github.com/ros2/rosidl/issues/832>`_)
+* Contributors: Michael Carlstrom
+
+4.9.1 (2024-11-20)
+------------------
+* Add types to definition.py in `rosidl_parser` (`#791 <https://github.com/ros2/rosidl/issues/791>`_)
+* Contributors: Michael Carlstrom
+
+4.9.0 (2024-10-03)
 ------------------
 
-4.6.6 (2025-08-05)
+4.8.1 (2024-06-25)
 ------------------
 
-4.6.5 (2024-12-18)
+4.8.0 (2024-06-17)
 ------------------
 
-4.6.4 (2024-09-06)
-------------------
-
-4.6.3 (2024-06-27)
-------------------
-
-4.6.2 (2024-05-13)
-------------------
-
-4.6.1 (2024-04-24)
+4.7.0 (2024-04-26)
 ------------------
 
 4.6.0 (2024-04-16)
