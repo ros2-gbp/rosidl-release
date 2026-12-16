@@ -2,6 +2,9 @@
 Changelog for package rosidl_generator_tests
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+5.4.0 (2026-12-16)
+------------------
+
 5.3.3 (2026-12-04)
 ------------------
 * Add string_view for string constants postfixed with _VIEW (`#1029 <https://github.com/ros2/rosidl//issues/1029>`_)
