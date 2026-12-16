@@ -2,6 +2,9 @@
 Changelog for package rosidl_typesupport_introspection_tests
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+5.4.0 (2026-12-16)
+------------------
+
 5.3.3 (2026-12-04)
 ------------------
 * Use std::filesystem::path overloads from rcpputils (`#1042 <https://github.com/ros2/rosidl//issues/1042>`_)
