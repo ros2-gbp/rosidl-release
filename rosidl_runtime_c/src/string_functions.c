@@ -88,10 +88,6 @@ rosidl_runtime_c__String__are_equal(
   if (lhs->size != rhs->size) {
     return false;
   }
-  if (0u == lhs->size) {
-    // Zero-initialized strings have no data, which memcmp does not accept.
-    return true;
-  }
   return memcmp(lhs->data, rhs->data, lhs->size) == 0;
 }
 
