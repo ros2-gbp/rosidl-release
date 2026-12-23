@@ -2,18 +2,26 @@
 Changelog for package rosidl_cli
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-5.2.4 (2026-12-23)
+5.4.1 (2026-12-23)
 ------------------
 
-5.2.3 (2026-12-04)
-------------------
-* Use POSIX IDL keys for type-description tuples on Windows (`#1023 <https://github.com/ros2/rosidl//issues/1023>`_) (`#1025 <https://github.com/ros2/rosidl//issues/1025>`_)
-* Contributors: mergify[bot]
-
-5.2.2 (2026-11-03)
+5.4.0 (2026-12-16)
 ------------------
 
-5.2.1 (2026-06-05)
+5.3.3 (2026-12-04)
+------------------
+* Use POSIX IDL keys for type-description tuples on Windows (`#1023 <https://github.com/ros2/rosidl//issues/1023>`_)
+* Contributors: Robolightning
+
+5.3.2 (2026-11-03)
+------------------
+* Use the SPDX identifier Apache-2.0 in license declarations (`#1003 <https://github.com/ros2/rosidl/issues/1003>`_)
+* Contributors: Michael Carroll
+
+5.3.1 (2026-06-05)
+------------------
+
+5.3.0 (2026-05-06)
 ------------------
 
 5.2.0 (2026-04-24)
