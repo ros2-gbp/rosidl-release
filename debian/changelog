@@ -1,0 +1,54 @@
+ros-lyrical-rosidl-buffer (5.2.4-1resolute) resolute; urgency=high
+
+  * Add C helpers that report rosidl::Buffer errors by return code (#1045 <https://github.com/ros2/rosidl/issues/1045>) (#1046 <https://github.com/ros2/rosidl/issues/1046>)
+    (cherry picked from commit 401026a3174dd52f18f85552cc6532ab8b808091)
+    Co-authored-by: Yuankun Zhu <mailto:113960800+yuanknv@users.noreply.github.com>
+  * Contributors: mergify[bot]
+
+ -- "CY Chen" <cyc@nvidia.com>  Wed, 23 Dec 2026 06:00:00 -0000
+
+ros-lyrical-rosidl-buffer (5.2.3-1resolute) resolute; urgency=high
+
+  * rosidl_buffer: fix buffer CPU check failing across shared libs with libc++ (backport #1030 <https://github.com/ros2/rosidl//issues/1030>) (#1041 <https://github.com/ros2/rosidl//issues/1041>)
+  * Contributors: mergify[bot]
+
+ -- "CY Chen" <cyc@nvidia.com>  Fri, 04 Dec 2026 06:00:00 -0000
+
+ros-lyrical-rosidl-buffer (5.2.2-1resolute) resolute; urgency=high
+
+  * Remove tests in rosidl_buffer for unconventional cases (#969 <https://github.com/ros2/rosidl/issues/969>) (#1020 <https://github.com/ros2/rosidl/issues/1020>)
+  * Avoid warnings from use of default constructed iterators (#966 <https://github.com/ros2/rosidl/issues/966>) (#967 <https://github.com/ros2/rosidl/issues/967>)
+  * Contributors: mergify[bot]
+
+ -- "CY Chen" <cyc@nvidia.com>  Tue, 03 Nov 2026 06:00:00 -0000
+
+ros-lyrical-rosidl-buffer (5.2.1-1resolute) resolute; urgency=high
+
+
+
+ -- "CY Chen" <cyc@nvidia.com>  Fri, 05 Jun 2026 05:00:00 -0000
+
+ros-lyrical-rosidl-buffer (5.2.0-1resolute) resolute; urgency=high
+
+  * Add missing std::vector compatible APIs to rosidl::Buffer (#959 <https://github.com/ros2/rosidl/issues/959>)
+  * Contributors: CY Chen
+
+ -- "CY Chen" <cyc@nvidia.com>  Fri, 24 Apr 2026 05:00:00 -0000
+
+ros-lyrical-rosidl-buffer (5.1.5-1resolute) resolute; urgency=high
+
+
+
+ -- "CY Chen" <cyc@nvidia.com>  Fri, 24 Apr 2026 05:00:00 -0000
+
+ros-lyrical-rosidl-buffer (5.1.4-1resolute) resolute; urgency=high
+
+  * Bump rosidl_buffer min CMake version (#956 <https://github.com/ros2/rosidl/issues/956>)
+  * Update rosidl cpp path to emit rosidl::Buffer for uint8[] type (#942 <https://github.com/ros2/rosidl/issues/942>)
+  * Add cstdint include to c_helpers.cpp (#953 <https://github.com/ros2/rosidl/issues/953>)
+  * Add rosidl_buffer and rosidl_buffer_backend for native Buffer type support (#941 <https://github.com/ros2/rosidl/issues/941>)
+  * Contributors: CY Chen, Shane Loretz, mosfet80
+
+ -- "CY Chen" <cyc@nvidia.com>  Thu, 09 Apr 2026 05:00:00 -0000
+
+
